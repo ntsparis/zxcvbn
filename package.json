@@ -9,8 +9,9 @@
   "scripts": {
     "test": "coffeetape test/*.coffee | faucet",
     "test-saucelabs": "zuul -- test/*.coffee",
-    "build": "npm run build-lib ; npm run build-dist",
-    "watch": "npm run watch-lib & npm run watch-dist",
+    "build": "npm run generate-locales ; npm run build-lib ; npm run build-dist",
+    "watch": "npm run generate-locales & npm run watch-lib & npm run watch-dist",
+    "generate-locales": "node scripts/generate-locales.js",
     "build-lib": "coffee -o lib --compile --bare --map src/*.coffee",
     "watch-lib": "coffee -o lib --compile --bare --map --watch src/*.coffee",
     "build-dist": "browserify --debug  --standalone zxcvbn -t coffeeify --extension='.coffee' -t uglifyify src/main.coffee |   exorcist --base . dist/zxcvbn.js.map >| dist/zxcvbn.js",
